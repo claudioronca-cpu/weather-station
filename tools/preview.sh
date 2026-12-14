@@ -5,6 +5,7 @@
 #
 # Environment: MDW_JSON=forecast.json uses a saved Open-Meteo answer instead of downloading one;
 # PYTHON=/path/to/python picks the interpreter; MDW_BATT sets the battery percentage shown;
+# MDW_VIEW=day|week forces a dashboard view (default: the saved setting);
 # MDW_ROTATE=1 turns the finished image upside down, like the Orientation setting does on the Kindle.
 set -e
 HERE=$(cd "$(dirname "$0")/.." && pwd)

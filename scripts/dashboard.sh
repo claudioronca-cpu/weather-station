@@ -83,6 +83,8 @@ $line
 EOF
 	[ "$UNIT" = F ] || UNIT=C
 	[ "$VIEW" = day ] || VIEW=week
+	# Preview only: tools/preview.sh can force a view without touching user.conf.
+	[ "$MDW_PREVIEW" = 1 ] && case ${MDW_VIEW:-} in day | week) VIEW=$MDW_VIEW ;; esac
 }
 
 save_settings() {
@@ -604,11 +606,11 @@ draw_dashboard() {
 	# Now: description and details (left), icon and temperature (center), next hours (right)
 	ctxt "$FB" 32 118 20 272 "$CUR_DESC"
 	ctxt "$FR" 23 165 20 272 "Wind $CUR_WIND" GRAY3
-	ctxt "$FB" 30 266 20 272 "Feels like $CUR_FEEL°"
+	ctxt "$FB" 30 266 20 272 "Feels like ${CUR_FEEL}°"
 	ctxt "$FR" 23 312 20 272 "Humidity $CUR_HUM%" GRAY3
 	img "$ICONS/weather/$CUR_ICON.png" 310 92 145 115
-	ctxt "$FB" 112 212 276 490 "$CUR_T°"
-	ctxt "$FR" 23 346 276 490 "MIN $D0_MIN°  -  MAX $D0_MAX°" GRAY2
+	ctxt "$FB" 112 212 276 490 "${CUR_T}°"
+	ctxt "$FR" 23 346 276 490 "MIN ${D0_MIN}°  -  MAX ${D0_MAX}°" GRAY2
 	k=0
 	while [ "$k" -lt 2 ]; do
 		eval "hh=\$H${k}_HOUR ht=\$H${k}_T hm=\$H${k}_MIN hp=\$H${k}_PP hi=\$H${k}_ICON"
@@ -616,8 +618,8 @@ draw_dashboard() {
 		ctxt "$FR" 25 98 "$x0" $((x0 + 116)) "$hh" GRAY3
 		img "$ICONS/weather/${hi}_sm.png" $((x0 + 36)) 134 44 44
 		ctxt "$FR" 24 182 "$x0" $((x0 + 116)) "$hp%" GRAY3
-		ctxt "$FB" 30 266 "$x0" $((x0 + 116)) "$ht°"
-		[ -n "$hm" ] && ctxt "$FR" 25 306 "$x0" $((x0 + 116)) "$hm°" GRAY3
+		ctxt "$FB" 30 266 "$x0" $((x0 + 116)) "${ht}°"
+		[ -n "$hm" ] && ctxt "$FR" 25 306 "$x0" $((x0 + 116)) "${hm}°" GRAY3
 		k=$((k + 1))
 	done
 
@@ -650,8 +652,8 @@ draw_dashboard() {
 	while [ "$k" -lt "${W_N:-0}" ]; do
 		eval "wx=\$W${k}_MAX wn=\$W${k}_MIN wy=\$W${k}_Y"
 		cx=$(((750 + k * 1013) / 10))
-		ctxt "$FB" 30 $((wy - 44)) $((cx - 50)) $((cx + 50)) "$wx°"
-		[ -n "$wn" ] && inv_ctxt "$FB" 23 $((wy + 22)) $((cx - 50)) $((cx + 50)) "$wn°"
+		ctxt "$FB" 30 $((wy - 44)) $((cx - 50)) $((cx + 50)) "${wx}°"
+		[ -n "$wn" ] && inv_ctxt "$FB" 23 $((wy + 22)) $((cx - 50)) $((cx + 50)) "${wn}°"
 		k=$((k + 1))
 	done
 
