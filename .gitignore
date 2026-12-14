@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Created on the Kindle: personal settings, logs and diagnostics
+user.conf
+dashboard.log
+dashboard.log.tmp
+diag.txt
+
+# Optional binaries dropped into bin/ by the user (curl, fbink): keep only the placeholder
+bin/*
+!bin/.gitkeep
+
+# Python
+__pycache__/
+*.pyc

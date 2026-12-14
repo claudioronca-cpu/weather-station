@@ -1,0 +1,2 @@
+# The Kindle runs POSIX sh: never let a Windows checkout turn the scripts into CRLF
+* text=auto eol=lf

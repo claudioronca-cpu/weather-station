@@ -1,0 +1,95 @@
+# Cities for the on-screen picker (country first, then city). Format: Name|Country|latitude|longitude|POSIX TZ
+# The Kindle has no timezone database, so each city carries a POSIX TZ string for the clock.
+# Only whole-hour UTC offsets, because the app updates on the hour. Add a city by copying a line.
+Milan|Italy|45.4642|9.1900|CET-1CEST,M3.5.0,M10.5.0/3
+Rome|Italy|41.9028|12.4964|CET-1CEST,M3.5.0,M10.5.0/3
+Turin|Italy|45.0703|7.6869|CET-1CEST,M3.5.0,M10.5.0/3
+Venice|Italy|45.4408|12.3155|CET-1CEST,M3.5.0,M10.5.0/3
+Verona|Italy|45.4384|10.9916|CET-1CEST,M3.5.0,M10.5.0/3
+Bologna|Italy|44.4949|11.3426|CET-1CEST,M3.5.0,M10.5.0/3
+Genoa|Italy|44.4056|8.9463|CET-1CEST,M3.5.0,M10.5.0/3
+Florence|Italy|43.7696|11.2558|CET-1CEST,M3.5.0,M10.5.0/3
+Naples|Italy|40.8518|14.2681|CET-1CEST,M3.5.0,M10.5.0/3
+Bari|Italy|41.1171|16.8719|CET-1CEST,M3.5.0,M10.5.0/3
+Palermo|Italy|38.1157|13.3615|CET-1CEST,M3.5.0,M10.5.0/3
+Amsterdam|Netherlands|52.3676|4.9041|CET-1CEST,M3.5.0,M10.5.0/3
+Athens|Greece|37.9838|23.7275|EET-2EEST,M3.5.0/3,M10.5.0/4
+Barcelona|Spain|41.3874|2.1686|CET-1CEST,M3.5.0,M10.5.0/3
+Berlin|Germany|52.5200|13.4050|CET-1CEST,M3.5.0,M10.5.0/3
+Brussels|Belgium|50.8503|4.3517|CET-1CEST,M3.5.0,M10.5.0/3
+Budapest|Hungary|47.4979|19.0402|CET-1CEST,M3.5.0,M10.5.0/3
+Copenhagen|Denmark|55.6761|12.5683|CET-1CEST,M3.5.0,M10.5.0/3
+Dublin|Ireland|53.3498|-6.2603|GMT0IST,M3.5.0/1,M10.5.0
+Edinburgh|United Kingdom|55.9533|-3.1883|GMT0BST,M3.5.0/1,M10.5.0
+Frankfurt|Germany|50.1109|8.6821|CET-1CEST,M3.5.0,M10.5.0/3
+Geneva|Switzerland|46.2044|6.1432|CET-1CEST,M3.5.0,M10.5.0/3
+Hamburg|Germany|53.5511|9.9937|CET-1CEST,M3.5.0,M10.5.0/3
+Helsinki|Finland|60.1699|24.9384|EET-2EEST,M3.5.0/3,M10.5.0/4
+Istanbul|Turkey|41.0082|28.9784|TRT-3
+Krakow|Poland|50.0647|19.9450|CET-1CEST,M3.5.0,M10.5.0/3
+Lisbon|Portugal|38.7223|-9.1393|WET0WEST,M3.5.0/1,M10.5.0
+Ljubljana|Slovenia|46.0569|14.5058|CET-1CEST,M3.5.0,M10.5.0/3
+London|United Kingdom|51.5074|-0.1278|GMT0BST,M3.5.0/1,M10.5.0
+Luxembourg|Luxembourg|49.6116|6.1319|CET-1CEST,M3.5.0,M10.5.0/3
+Lyon|France|45.7640|4.8357|CET-1CEST,M3.5.0,M10.5.0/3
+Madrid|Spain|40.4168|-3.7038|CET-1CEST,M3.5.0,M10.5.0/3
+Marseille|France|43.2965|5.3698|CET-1CEST,M3.5.0,M10.5.0/3
+Munich|Germany|48.1351|11.5820|CET-1CEST,M3.5.0,M10.5.0/3
+Nice|France|43.7102|7.2620|CET-1CEST,M3.5.0,M10.5.0/3
+Oslo|Norway|59.9139|10.7522|CET-1CEST,M3.5.0,M10.5.0/3
+Paris|France|48.8566|2.3522|CET-1CEST,M3.5.0,M10.5.0/3
+Porto|Portugal|41.1579|-8.6291|WET0WEST,M3.5.0/1,M10.5.0
+Prague|Czechia|50.0755|14.4378|CET-1CEST,M3.5.0,M10.5.0/3
+Stockholm|Sweden|59.3293|18.0686|CET-1CEST,M3.5.0,M10.5.0/3
+Valencia|Spain|39.4699|-0.3763|CET-1CEST,M3.5.0,M10.5.0/3
+Vienna|Austria|48.2082|16.3738|CET-1CEST,M3.5.0,M10.5.0/3
+Warsaw|Poland|52.2297|21.0122|CET-1CEST,M3.5.0,M10.5.0/3
+Zagreb|Croatia|45.8150|15.9819|CET-1CEST,M3.5.0,M10.5.0/3
+Zurich|Switzerland|47.3769|8.5417|CET-1CEST,M3.5.0,M10.5.0/3
+New York|United States|40.7128|-74.0060|EST5EDT,M3.2.0,M11.1.0
+Chicago|United States|41.8781|-87.6298|CST6CDT,M3.2.0,M11.1.0
+Denver|United States|39.7392|-104.9903|MST7MDT,M3.2.0,M11.1.0
+Los Angeles|United States|34.0522|-118.2437|PST8PDT,M3.2.0,M11.1.0
+San Francisco|United States|37.7749|-122.4194|PST8PDT,M3.2.0,M11.1.0
+Seattle|United States|47.6062|-122.3321|PST8PDT,M3.2.0,M11.1.0
+Miami|United States|25.7617|-80.1918|EST5EDT,M3.2.0,M11.1.0
+Boston|United States|42.3601|-71.0589|EST5EDT,M3.2.0,M11.1.0
+Toronto|Canada|43.6532|-79.3832|EST5EDT,M3.2.0,M11.1.0
+Vancouver|Canada|49.2827|-123.1207|PST8PDT,M3.2.0,M11.1.0
+Montreal|Canada|45.5017|-73.5673|EST5EDT,M3.2.0,M11.1.0
+Mexico City|Mexico|19.4326|-99.1332|CST6
+Cancun|Mexico|21.1619|-86.8515|EST5
+Sao Paulo|Brazil|-23.5505|-46.6333|BRT3
+Rio de Janeiro|Brazil|-22.9068|-43.1729|BRT3
+Brasilia|Brazil|-15.7939|-47.8828|BRT3
+Buenos Aires|Argentina|-34.6037|-58.3816|ART3
+Santiago|Chile|-33.4489|-70.6693|CLT4CLST,M9.1.6/24,M4.1.6/24
+Bogota|Colombia|4.7110|-74.0721|COT5
+Lima|Peru|-12.0464|-77.0428|PET5
+Sydney|Australia|-33.8688|151.2093|AEST-10AEDT,M10.1.0,M4.1.0/3
+Melbourne|Australia|-37.8136|144.9631|AEST-10AEDT,M10.1.0,M4.1.0/3
+Brisbane|Australia|-27.4698|153.0251|AEST-10
+Perth|Australia|-31.9505|115.8605|AWST-8
+Auckland|New Zealand|-36.8509|174.7645|NZST-12NZDT,M9.5.0,M4.1.0/3
+Wellington|New Zealand|-41.2866|174.7756|NZST-12NZDT,M9.5.0,M4.1.0/3
+Tokyo|Japan|35.6762|139.6503|JST-9
+Osaka|Japan|34.6937|135.5023|JST-9
+Kyoto|Japan|35.0116|135.7681|JST-9
+Beijing|China|39.9042|116.4074|CST-8
+Shanghai|China|31.2304|121.4737|CST-8
+Hong Kong|China|22.3193|114.1694|HKT-8
+Seoul|South Korea|37.5665|126.9780|KST-9
+Busan|South Korea|35.1796|129.0756|KST-9
+Singapore|Singapore|1.3521|103.8198|SGT-8
+Bangkok|Thailand|13.7563|100.5018|ICT-7
+Phuket|Thailand|7.8804|98.3923|ICT-7
+Hanoi|Vietnam|21.0278|105.8342|ICT-7
+Ho Chi Minh City|Vietnam|10.8231|106.6297|ICT-7
+Dubai|United Arab Emirates|25.2048|55.2708|GST-4
+Abu Dhabi|United Arab Emirates|24.4539|54.3773|GST-4
+Cairo|Egypt|30.0444|31.2357|EET-2EEST,M4.5.5/0,M10.5.4/24
+Casablanca|Morocco|33.5731|-7.5898|WAT-1
+Marrakech|Morocco|31.6295|-7.9811|WAT-1
+Johannesburg|South Africa|-26.2041|28.0473|SAST-2
+Cape Town|South Africa|-33.9249|18.4241|SAST-2
+Reykjavik|Iceland|64.1466|-21.9426|GMT0

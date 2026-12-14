@@ -1,0 +1,31 @@
+{
+	"items": [
+		{
+			"name": "Weather Station",
+			"priority": 0,
+			"items": [
+				{
+					"name": "Start weather",
+					"priority": 1,
+					"action": "./scripts/dashboard.sh",
+					"params": "start",
+					"exitmenu": true
+				},
+				{
+					"name": "Stop and return to Kindle",
+					"priority": 2,
+					"action": "./scripts/dashboard.sh",
+					"params": "stop",
+					"exitmenu": true
+				},
+				{
+					"name": "Diagnostics (shows a report on screen)",
+					"priority": 3,
+					"action": "./scripts/dashboard.sh",
+					"params": "diag",
+					"exitmenu": false
+				}
+			]
+		}
+	]
+}
