@@ -142,7 +142,7 @@ This app stands on two shoulders.
 (MIT, by viorelrb-alt). I started from its code because it was already proven on exactly this
 device, a Kindle Paperwhite 1 with firmware 5.6.1.1, so the fragile parts were known to work.
 Everything on screen is new: layout, Lego figure, clothing advice, views, Settings, rotation.
-Meteo Alarm Kindle is itself built on [rekindle](https://github.com/Chaozhuang22) by Chaozhuang22.
+Meteo Alarm Kindle is itself built on [rekindle](https://github.com/Chaozhuang22/rekindle) by Chaozhuang22.
 
 **The look came from a Reddit post**, "Instead of collecting dust, Claude makes your old Kindle
 useful again"
