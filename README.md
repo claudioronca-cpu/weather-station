@@ -133,3 +133,22 @@ Look in `dashboard.log` first.
   last good forecast stays on screen, marked `offline`.
 - **Taps land in the wrong place**: the app assumes the Paperwhite's touch panel reports screen
   pixels in portrait, as Meteo Alarm Kindle does.
+
+## Credits
+
+This app stands on two shoulders.
+
+**The technical baseline is [Meteo Alarm Kindle](https://github.com/viorelrb-alt/meteo-alarm-kindle-ro)**
+(MIT, by viorelrb-alt). I started from its code because it was already proven on exactly this
+device, a Kindle Paperwhite 1 with firmware 5.6.1.1, so the fragile parts were known to work.
+Everything on screen is new: layout, Lego figure, clothing advice, views, Settings, rotation.
+Meteo Alarm Kindle is itself built on [rekindle](https://github.com/Chaozhuang22) by Chaozhuang22.
+
+**The look came from a Reddit post**, "Instead of collecting dust, Claude makes your old Kindle
+useful again"
+([r/kindlejailbreak](https://www.reddit.com/r/kindlejailbreak/comments/1xsk971/instead_of_collecting_dust_claude_makes_your_old/)).
+The quiet e-ink layout in its screenshots — one big temperature, one icon, a small figure in the
+middle, the week along the bottom — is the direction this interface follows.
+
+**Nuts and bolts**: FBInk by NiLuJe, [Open-Meteo](https://open-meteo.com) for the forecast,
+Liberation Sans for the text, KUAL. The code was written with Claude, like the two projects above.
