@@ -81,6 +81,11 @@ next 7 days.*
 With a 25–49 % chance of rain, an umbrella replaces the second item in the mild and 18–23 °C
 outfits.
 
+| Weekly | Daily | Settings |
+|---|---|---|
+| <img src="docs/weekly.png" alt="Weekly view" width="230"> | <img src="docs/daily.png" alt="Daily view" width="230"> | <img src="docs/settings.png" alt="Settings panel" width="230"> |
+| The next 7 days, plus the hours +4 and +8 | Tomorrow and the day after, every 3 hours | City, unit, view, orientation, refresh, close |
+
 ## Files
 
 ```text
@@ -117,6 +122,7 @@ PYTHON=python3 tools/preview.sh buttons.png buttons      # after a power-button 
 PYTHON=python3 tools/preview.sh settings.png settings
 PYTHON=python3 tools/preview.sh countries.png countries 0   # country picker, page 1
 PYTHON=python3 tools/preview.sh cities.png cities 0 Italy # city picker for a country
+MDW_VIEW=day PYTHON=python3 tools/preview.sh daily.png     # the Daily view instead of Weekly
 MDW_ROTATE=1 PYTHON=python3 tools/preview.sh upside.png   # as seen with Upside down (180°)
 ```
 
