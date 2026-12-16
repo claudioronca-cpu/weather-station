@@ -37,7 +37,8 @@ next 7 days.*
   - View (also the **SHOW DAILY / SHOW WEEKLY** button under the figure, visible only while the
     Kindle is awake): **Weekly** (default) or **Daily**. Weekly shows the hours +4 and +8 at the top right and
     the next 7 days at the bottom. Daily shows tomorrow and the day after (max and min) at the top
-    right, and every 3 hours (next 21 hours) at the bottom, with the temperature curve.
+    right, and every 3 hours (next 21 hours) at the bottom. Both put the rain chance and the rain in
+    mm under every column, with the temperature curve.
   - Celsius / Fahrenheit.
   - Orientation: **Normal** or **Upside down (180°)**, for when the Kindle is mounted or held the
     other way round. The whole screen turns (text and icons too), touches are mirrored to match,
@@ -59,11 +60,12 @@ next 7 days.*
 
 - **Top bar**: city, `Updated HH:MM` (the time of the last download, not a live clock) and the
   battery level. The ☰ button appears over the battery level after a power-button wake.
-- **Now**: description and wind, feels-like temperature and humidity (left); weather icon,
-  temperature and today's min/max (center); the next two 3-hour slots (right).
+- **Now**: description and wind, feels-like temperature and humidity (left); weather icon and
+  temperature (center); the next two 3-hour slots (right).
 - **What to wear (next 12 hours)**: the Lego figure in the middle and four items, two on each
   side, chosen from the average feels-like temperature and the rain over the next 12 hours.
-- **Next 7 days**: day, icon and chance of rain, then a temperature graph from edge to edge.
+- **Next 7 days**: day, icon, chance of rain and rain in mm (weekly), then a temperature graph
+  from edge to edge. In Daily the columns are every 3 hours and the mm is the rain in those 3 hours.
   It starts at the current temperature on the left edge and passes through each day's maximum;
   the maximum is written above the curve, the minimum in white below it.
 

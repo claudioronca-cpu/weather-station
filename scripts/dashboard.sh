@@ -456,6 +456,7 @@ parse_weather() {
 		dn = arr(dy, "time", dtime)
 		arr(dy, "temperature_2m_max", dmax); arr(dy, "temperature_2m_min", dmin)
 		arr(dy, "precipitation_probability_max", dpp); arr(dy, "weather_code", dcode)
+		arr(dy, "precipitation_sum", dpr)
 
 		# Top right, two slots. Weekly view: the hours 4 and 8 after the current one. Daily view:
 		# tomorrow and the day after, with the maximum and the minimum.
@@ -521,6 +522,10 @@ parse_weather() {
 				j = idx + 3 * (k + 1); if (j > n) break
 				out("W" k "_DAY", substr(ht[j], 12, 5))
 				out("W" k "_ICON", icon(hcode[j], hday[j] + 0)); out("W" k "_PP", rnd(hpp[j]))
+				# Rain in the 3 hours ending at this column.
+				mm = 0
+				for (q = j - 2; q <= j; q++) if (q >= 1) mm += hpr[q] + 0
+				out("W" k "_MM", rnd(mm) "")
 				out("W" k "_MAX", deg(htmp[j])); out("W" k "_MIN", "")
 				nd++; gt[nd] = htmp[j] + 0
 			}
@@ -530,6 +535,7 @@ parse_weather() {
 				split(dtime[j], ymd, "-")
 				out("W" k "_DAY", wday(ymd[1] + 0, ymd[2] + 0, ymd[3] + 0))
 				out("W" k "_ICON", icon(dcode[j], 1)); out("W" k "_PP", rnd(dpp[j]))
+				out("W" k "_MM", rnd((dpr[j] == "") ? 0 : dpr[j] + 0) "")
 				out("W" k "_MAX", deg(dmax[j])); out("W" k "_MIN", deg(dmin[j]))
 				nd++; gt[nd] = dmax[j] + 0
 			}
@@ -610,7 +616,6 @@ draw_dashboard() {
 	ctxt "$FR" 23 312 20 272 "Humidity $CUR_HUM%" GRAY3
 	img "$ICONS/weather/$CUR_ICON.png" 310 92 145 115
 	ctxt "$FB" 112 212 276 490 "${CUR_T}°"
-	ctxt "$FR" 23 346 276 490 "MIN ${D0_MIN}°  -  MAX ${D0_MAX}°" GRAY2
 	k=0
 	while [ "$k" -lt 2 ]; do
 		eval "hh=\$H${k}_HOUR ht=\$H${k}_T hm=\$H${k}_MIN hp=\$H${k}_PP hi=\$H${k}_ICON"
@@ -624,27 +629,28 @@ draw_dashboard() {
 	done
 
 	# What to wear (next 12 hours): the figure in the middle, two items on each side
-	rect 432 20 246 2 GRAYA
-	rect 432 492 246 2 GRAYA
-	rect 624 20 246 2 GRAYA
-	rect 624 492 246 2 GRAYA
-	img "$ICONS/lego/lego_$OUTFIT.png" 292 402 175 245
+	rect 382 20 246 2 GRAYA
+	rect 382 492 246 2 GRAYA
+	rect 574 20 246 2 GRAYA
+	rect 574 492 246 2 GRAYA
+	img "$ICONS/lego/lego_$OUTFIT.png" 292 352 175 245
 	i=0
 	for it in $ITEMS; do
 		case $i in 0) x=20 ;; 1) x=146 ;; 2) x=494 ;; *) x=620 ;; esac
-		img "$ICONS/clothes/$it.png" $((x + 27)) 470 72 72
-		ctxt "$FR" 20 550 "$x" $((x + 126)) "$(label "$it")"
+		img "$ICONS/clothes/$it.png" $((x + 27)) 420 72 72
+		ctxt "$FR" 20 500 "$x" $((x + 126)) "$(label "$it")"
 		i=$((i + 1))
 	done
 
-	# The next 7 days, with the temperature graph along the bottom edge
+	# The next 7 days, with rain and the temperature graph along the bottom edge
 	k=0
 	while [ "$k" -lt "${W_N:-0}" ]; do
-		eval "wd=\$W${k}_DAY wi=\$W${k}_ICON wp=\$W${k}_PP"
+		eval "wd=\$W${k}_DAY wi=\$W${k}_ICON wp=\$W${k}_PP wm=\$W${k}_MM"
 		cx=$(((750 + k * 1013) / 10))
-		ctxt "$FR" 25 690 $((cx - 50)) $((cx + 50)) "$wd" GRAY3
-		img "$ICONS/weather/${wi}_sm.png" $((cx - 22)) 724 44 44
-		ctxt "$FR" 24 774 $((cx - 50)) $((cx + 50)) "$wp%" GRAY3
+		ctxt "$FR" 25 640 $((cx - 50)) $((cx + 50)) "$wd" GRAY3
+		img "$ICONS/weather/${wi}_sm.png" $((cx - 22)) 674 44 44
+		ctxt "$FR" 24 724 $((cx - 50)) $((cx + 50)) "$wp%" GRAY3
+		ctxt "$FR" 24 768 $((cx - 50)) $((cx + 50)) "$wm mm" GRAY3
 		k=$((k + 1))
 	done
 	[ -n "$GRAPH" ] && draw_graph
@@ -730,18 +736,18 @@ draw_buttons() {
 	img "$ICONS/ui/btn_menu.png" 690 "$BTN_Y" "$BTN_S" "$BTN_S"
 	fb_area 0 590 168 $((BTN_Y + BTN_S + 1))
 	if [ "$VIEW" = day ]; then cta="SHOW WEEKLY"; else cta="SHOW DAILY"; fi
-	frame 600 269 220 48
-	ctxt "$FB" 26 610 269 489 "$cta"
-	fb_area 596 265 228 56
+	frame 550 269 220 48
+	ctxt "$FB" 26 560 269 489 "$cta"
+	fb_area 546 265 228 56
 }
 
 hide_buttons() {
 	rect 0 590 168 "$((BTN_Y + BTN_S + 1))" WHITE
 	draw_battery
 	fb_area 0 590 168 $((BTN_Y + BTN_S + 1))
-	rect 596 265 228 56 WHITE
-	img "$ICONS/lego/lego_$OUTFIT.png" 292 402 175 245
-	fb_area 596 265 228 56
+	rect 546 265 228 56 WHITE
+	img "$ICONS/lego/lego_$OUTFIT.png" 292 352 175 245
+	fb_area 546 265 228 56
 }
 
 # Frontlight slider at the bottom of the Settings screen: a moon at the far left (off) and a sun
@@ -917,7 +923,7 @@ handle_tap() {
 		if in_box "$tx" "$ty" 640 0 118 80; then
 			SCREEN=settings
 			draw_settings
-		elif in_box "$tx" "$ty" 259 590 240 70; then
+		elif in_box "$tx" "$ty" 259 540 240 70; then
 			if [ "$VIEW" = day ]; then VIEW=week; else VIEW=day; fi
 			save_settings
 			log "view: $VIEW"
