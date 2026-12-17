@@ -9,7 +9,7 @@ Kindle: there is no server and no computer involved.
 - **Battery**: after each update it turns Wi-Fi off, sets the hardware clock (RTC) to wake it in
   one hour and suspends the Kindle.
 
-<img src="docs/kindle-paperwhite.jpg" alt="Weather Station running on a jailbroken Kindle Paperwhite" width="380">
+<img src="docs/kindle-paperwhite-v2.jpg" alt="Weather Station running on a jailbroken Kindle Paperwhite" width="380">
 
 *Running on a Kindle Paperwhite 1: current weather, what to wear for the next 12 hours, and the
 next 7 days.*
