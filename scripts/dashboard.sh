@@ -388,7 +388,9 @@ parse_weather() {
 		gsub(/"/, "", t); return split(t, a, ",")
 	}
 	function rnd(x) { x += 0; return (x < 0) ? -int(-x + 0.5) : int(x + 0.5) }
-	function deg(c,   v) { v = (unit == "F") ? rnd(c * 9 / 5 + 32) : rnd(c); return (v == 0) ? "0" : v "" }
+	# dval: the number the screen shows for a temperature (same unit and rounding as deg).
+	function dval(c) { return (unit == "F") ? rnd(c * 9 / 5 + 32) : rnd(c) }
+	function deg(c,   v) { v = dval(c); return (v == 0) ? "0" : v "" }
 	function icon(c, d) {
 		c += 0
 		if (c <= 1) return d ? "sun" : "moon"
@@ -527,7 +529,7 @@ parse_weather() {
 				for (q = j - 2; q <= j; q++) if (q >= 1) mm += hpr[q] + 0
 				out("W" k "_MM", rnd(mm) "")
 				out("W" k "_MAX", deg(htmp[j])); out("W" k "_MIN", "")
-				nd++; gt[nd] = htmp[j] + 0
+				nd++; gt[nd] = dval(htmp[j])
 			}
 		} else {
 			for (k = 0; k < 7 && k + 2 <= dn; k++) {
@@ -537,12 +539,12 @@ parse_weather() {
 				out("W" k "_ICON", icon(dcode[j], 1)); out("W" k "_PP", rnd(dpp[j]))
 				out("W" k "_MM", rnd((dpr[j] == "") ? 0 : dpr[j] + 0) "")
 				out("W" k "_MAX", deg(dmax[j])); out("W" k "_MIN", deg(dmin[j]))
-				nd++; gt[nd] = dmax[j] + 0
+				nd++; gt[nd] = dval(dmax[j])
 			}
 		}
 		out("W_N", nd)
 		if (nd) {
-			gx[0] = 0; gt[0] = val(cur, "temperature_2m") + 0
+			gx[0] = 0; gt[0] = dval(val(cur, "temperature_2m"))
 			for (k = 0; k < nd; k++) gx[k + 1] = int(75 + 101.3 * k + 0.5)
 			gx[nd + 1] = 758; gt[nd + 1] = gt[nd]
 			lo = hi = gt[0]
