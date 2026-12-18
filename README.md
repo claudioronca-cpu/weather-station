@@ -40,8 +40,9 @@ next 7 days.*
     right, and every 3 hours (next 21 hours) at the bottom. Both put the rain chance and the rain in
     mm under every column, with the temperature curve.
   - Celsius / Fahrenheit.
-  - Orientation: **Normal** or **Upside down (180°)**, for when the Kindle is mounted or held the
-    other way round. The whole screen turns (text and icons too), touches are mirrored to match,
+  - Orientation: **Normal** or **Upside down (180°)**, for when the Kindle is mounted the other way
+    round: upside down, the power button ends up at the top instead of the bottom, easier to reach
+    on a stand. The whole screen turns (text and icons too), touches are mirrored to match,
     and the choice is remembered. The panel is put back upright when the app closes; if the Kindle
     cannot rotate the framebuffer, the option falls back to Normal.
   - Refresh now.
